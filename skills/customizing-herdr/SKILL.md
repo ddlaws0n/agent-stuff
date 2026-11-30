@@ -1,18 +1,18 @@
 ---
 name: customizing-herdr
 description: >-
-  Customizes and troubleshoots the Herdr desktop app (herdr-app) on macOS:
-  layouts, themes, mods, keybindings, terminal text size, the Zed Files panel,
-  and Gitview. Use when asked to configure, inspect, update, or debug Herdr
-  desktop UI, even if only Zed layout or Gitview is mentioned. Not for the
-  standalone herdr TUI or herdr-core (hc) terminal management.
+  Customizes and troubleshoots the Herdr desktop app (herdr-app) on macOS.
+  Use when the request or conversation identifies Herdr desktop as the app
+  whose layouts, themes, mods, keybindings, Files panel, or Gitview need work.
+  Exclude Zed editor settings, standalone Gitview in tmux, the herdr TUI,
+  and herdr-core (hc) terminal management.
 license: MIT
 compatibility: >-
   Requires macOS (Apple Silicon) with the Herdr desktop app (herdr-app)
   installed and shell access.
 metadata:
   author: ddlaws0n
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Customizing Herdr
