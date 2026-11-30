@@ -1,0 +1,8 @@
+{
+  "id": "root",
+  "type": "block",
+  "font_size": 13,
+  "content": {
+    "tab": "active"
+  }
+}
