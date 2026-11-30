@@ -17,29 +17,29 @@ metadata:
 
 # Customizing Herdr
 
-`herdr-app` runs the desktop UI and hot-reloads its config from `$HOME/.config/herdr-app/`; `hc` is the separate terminal backend.
+`herdr-app` runs the desktop UI and hot-reloads its config from the active profile; `hc` is the separate terminal backend.
 
 ## Workflow
 
-1. Read `$HOME/.config/herdr-app/AGENTS.md`, then `AGENTS.local.md` if present. Herdr regenerates `AGENTS.md`, `herdr.d.ts`, and `gpui-kit.d.ts` for the installed version: use them as the API reference and never edit them.
-2. Read [references/inventory.md](references/inventory.md) and [references/hosts.md](references/hosts.md), run `herdr-app --version` and `herdr-app status`, then inspect the relevant live files, which win over the references when they differ.
+1. Resolve the active profile with `profile="${HERDR_APP_HOME:-$HOME/.config/herdr-app}"`. Resolve config paths against that directory and use the same profile for every CLI call. Read its `AGENTS.md`, then its `AGENTS.local.md` if present. Herdr regenerates `AGENTS.md`, `herdr.d.ts`, and `gpui-kit.d.ts` for the installed version: use them as the API reference and never edit them.
+2. Run `herdr-app --version` and `herdr-app status`, then inspect the relevant live files. The bundled references describe one example installation.
 3. Edit personal files only. Clone a shipped layout or mod before changing its structure or code, because updates overwrite originals. Never edit `layouts/.state/` or `view.json`.
 4. For third-party mods or bundle updates: review the pinned source and disclose its subprocess, filesystem, and network access; stage it outside the live config and diff against local patches; add only free keybindings unless the user approves replacing one.
 5. Validate: review each changed mod's `init()`, since `herdr-app check <mod-directory>` executes it, then run the check, read `herdr-app status` and any `*.error` files, and use `herdr-app shot "$TMPDIR/herdr-shot.png"` when the change is visual.
-6. Update both reference files to match any change to layouts, themes, mods, patches, keybindings, text size, backups, hosts, or config management. If the skill directory is read-only, give the exact edits instead.
+6. Record lasting setup decisions, such as a local safety patch, in the active profile’s `AGENTS.local.md` when future sessions need them. Leave the installed skill files alone.
 
 ## References
 
-- [references/inventory.md](references/inventory.md): installed layouts, mods, the Trash patch, keybindings, text sizes, and rollback.
-- [references/hosts.md](references/hosts.md): host architecture, config management, backups, and binary or OS constraints.
+- [references/inventory.md](references/inventory.md): consult for the example Zed/Gitview setup, local patches and rollback.
+- [references/hosts.md](references/hosts.md): consult for migration and binary compatibility.
 
 ## Gotchas
 
-- Never run the upstream installers (`herdr-zed-layout`, `herdr-gitview`) over the live config: both bundles were installed by hand, and an installer can overwrite the Trash patch or patch the wrong layout.
+- For a manually installed bundle, stage the update outside the active profile even when asked to skip staging. A backup cannot prevent an installer from re-enabling permanent delete. Diff the staged files against local patches, inspect `init()` before checking each mod in staging, then copy only the reviewed changes.
 - Preserve the Move to Trash patch in `mods/zed-file-icons/{main,menu}.js`; never restore upstream's permanent delete.
-- Keep app-wide `zoom` at `1.0`. Change terminal text size in the active layout or `settings.json`, and confirm it with `herdr-app status`.
-- Roll back with `herdr-app do layout.switch --name main`; mods and preferences stay. Copy single entries from backups, never whole files over newer settings.
+- For a layout-only font change, preserve app zoom and shared defaults. Inspect layout inheritance, then confirm the effective size with `herdr-app status`.
+- Roll back with `herdr-app do layout.switch --name main`; mods and preferences stay. Restore only the requested entry from the active profile’s backup. If multiple bindings differ and the request leaves the key unspecified, show the candidates and ask which one to restore before changing any bindings.
 
 ## Output
 
-Report the Herdr version and host, files changed and why, each validation run and its result, and whether the reference files were updated (or the pending edits).
+Report the Herdr version and host, files changed and why, and each validation result.

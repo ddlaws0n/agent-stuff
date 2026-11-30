@@ -1,6 +1,6 @@
 # Herdr Customization Inventory
 
-Live state under `$HOME/.config/herdr-app/`. Update this file in the same session as any change: upstream pins, added or patched files, keybindings, layout block IDs, text sizes, and backup paths.
+Example installation snapshot. Resolve paths relative to the active profile and verify its files before using these details.
 
 ## Zed layout + Tokyo Night
 
@@ -24,8 +24,7 @@ Live state under `$HOME/.config/herdr-app/`. Update this file in the same sessio
 
 ## Text size
 
-- `layouts/zed.json`: JetBrains Mono at **13 px** for terminals; Geist for the UI.
-- `settings.json`: **11 px** default for layouts without an override, including stock `main`.
+- A layout can set `font_size` or inherit it from `settings.json`. Check both before changing it. Stock `main` inherits the profile default.
 
 ## Installation and rollback
 
